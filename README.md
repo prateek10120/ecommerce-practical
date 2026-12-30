@@ -6,6 +6,8 @@ A small multi-page shopping demo built with React, Vite and React Router.
 - Home, product catalogue and shopping cart routes
 - Reusable product-card component and shared cart context
 - Add products to the cart
+- Search the product catalogue by product name
+- Show the live cart item count in navigation
 - Persist cart contents in browser local storage
 - Remove individual items and clear the cart
 - Automatic cart total calculation
