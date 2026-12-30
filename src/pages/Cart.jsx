@@ -2,16 +2,13 @@ import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 
 function Cart() {
-  const { cart } = useContext(CartContext);
+  const { cart, removeFromCart, clearCart } = useContext(CartContext);
 
-  const total = cart.reduce(
-    (sum, item) => sum + item.price,
-    0
-  );
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
 
   return (
-    <div className="cart-container">
-      <h2 className="cart-title">Shopping Cart</h2>
+    <main className="cart-container">
+      <h2 className="cart-title">Shopping Cart ({cart.length})</h2>
 
       {cart.length === 0 ? (
         <div className="empty-cart">
@@ -21,29 +18,26 @@ function Cart() {
       ) : (
         <>
           {cart.map((item, index) => (
-            <div className="cart-item" key={index}>
-              <img
-                src={item.image}
-                alt={item.name}
-              />
-
+            <article className="cart-item" key={`${item.id}-${index}`}>
+              <img src={item.image} alt={item.name} />
               <div className="cart-details">
                 <h3>{item.name}</h3>
-                <p>₹{item.price}</p>
+                <p>₹{item.price.toLocaleString("en-IN")}</p>
               </div>
-            </div>
+              <button type="button" onClick={() => removeFromCart(index)}>
+                Remove
+              </button>
+            </article>
           ))}
 
           <div className="cart-summary">
-            <h3>Total: ₹{total}</h3>
-
-            <button className="checkout-btn">
-              Checkout
-            </button>
+            <h3>Total: ₹{total.toLocaleString("en-IN")}</h3>
+            <button type="button" onClick={clearCart}>Clear cart</button>
           </div>
+          <p role="status">Your cart is saved in this browser.</p>
         </>
       )}
-    </div>
+    </main>
   );
 }
 
