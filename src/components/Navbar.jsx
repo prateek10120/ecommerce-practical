@@ -1,46 +1,41 @@
+import { useContext } from "react";
 import { Link } from "react-router-dom";
+import { CartContext } from "../context/CartContext";
 
 function Navbar() {
+  const { cart, searchTerm, setSearchTerm } = useContext(CartContext);
+
   return (
     <>
       <nav className="navbar">
         <div className="logo">
-          <h2>amazon</h2>
+          <h2>ShopEase</h2>
         </div>
 
         <div className="search-box">
-          <select>
-            <option>All</option>
-            <option>Electronics</option>
-            <option>Fashion</option>
-          </select>
-
           <input
-            type="text"
+            type="search"
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
             placeholder="Search products..."
+            aria-label="Search products"
           />
-
-          <button>🔍</button>
+          <Link to="/products" aria-label="View search results">🔍</Link>
         </div>
 
         <div className="nav-right">
-          <select className="language">
-            <option>EN</option>
-            <option>HI</option>
-          </select>
-
           <Link to="/">Home</Link>
           <Link to="/products">Products</Link>
-          <Link to="/cart">Cart</Link>
+          <Link to="/cart">Cart ({cart.length})</Link>
         </div>
       </nav>
 
       <div className="sub-nav">
-        <a href="#">Today's Deals</a>
-        <a href="#">Electronics</a>
-        <a href="#">Fashion</a>
-        <a href="#">Mobiles</a>
-        <a href="#">Accessories</a>
+        <Link to="/products">Today's Deals</Link>
+        <Link to="/products">Electronics</Link>
+        <Link to="/products">Fashion</Link>
+        <Link to="/products">Mobiles</Link>
+        <Link to="/products">Accessories</Link>
       </div>
     </>
   );
