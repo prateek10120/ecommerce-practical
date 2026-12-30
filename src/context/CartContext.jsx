@@ -15,6 +15,7 @@ function readSavedCart() {
 
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState(readSavedCart);
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
@@ -33,7 +34,9 @@ export const CartProvider = ({ children }) => {
   const clearCart = () => setCart([]);
 
   return (
-    <CartContext.Provider value={{ cart, addToCart, removeFromCart, clearCart }}>
+    <CartContext.Provider
+      value={{ cart, addToCart, removeFromCart, clearCart, searchTerm, setSearchTerm }}
+    >
       {children}
     </CartContext.Provider>
   );
